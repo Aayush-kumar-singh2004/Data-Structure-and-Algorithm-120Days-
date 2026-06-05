@@ -1,0 +1,41 @@
+Interview Insight — the follow-up questions
+Interviewers never stop at "detect the cycle." Once you write Floyd's they immediately ask:
+Follow-up 1: "Where does the cycle start?"
+Reset slow to head after they meet. Move both one step at a time. Where they meet again is the cycle's start node. This is a famous mathematical proof — ask me and I'll teach it.
+Follow-up 2: "What is the length of the cycle?"
+Once slow and fast meet, keep fast still and move slow one step at a time, counting steps until it returns to the meeting point.
+Follow-up 3: "Why does fast pointer move exactly 2 steps and not 3 or 4?"
+Moving 2 steps guarantees they always meet — they can never "skip over" each other. With 3+ steps it's theoretically possible to skip past slow depending on cycle length.
+
+Common Interview Mistakes
+Mistake 1 — Checking slow == fast before moving:
+java// WRONG — both start at head, they'd immediately "meet" at start
+if (slow == fast) return true; // triggers on first iteration!
+slow = slow.next;
+fast = fast.next.next;
+Always move first, then check.
+Mistake 2 — Missing the double null check:
+javawhile (fast.next != null) { // misses: what if fast itself is null?
+    fast = fast.next.next;  // NullPointerException!
+}
+Mistake 3 — Using .equals() instead of ==:
+javaif (slow.equals(fast)) // WRONG for objects — compares data, not reference
+if (slow == fast)      // CORRECT — checks if same node in memory
+We want the same node (same memory address), not the same value.
+
+Practice Problems
+Easy
+
+What does hasCycle() return on an empty list? Trace through the code.
+What does hasCycle() return if the tail points to the head (a complete circle)?
+
+Medium
+
+A list has 10 nodes and the cycle starts at node 4. How many steps does Floyd's algorithm take to detect it? Trace the first few rounds.
+Can two separate linked lists share nodes and form a cycle? What would that look like in memory?
+
+Hard
+
+Write findCycleStart() — after detecting a cycle with Floyd's, find the exact node where the cycle begins. Hint: after slow and fast meet, reset slow to head and move both one step at a time. Where they meet is the start. Can you prove why this works mathematically?
+
+Also — attempt hard problem 5. Write your intuition on why resetting slow to head works. Even if you're not 100% sure, reason through it. That thinking process is exactly what separates good candidates from great ones. 

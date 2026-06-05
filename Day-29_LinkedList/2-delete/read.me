@@ -1,0 +1,28 @@
+Complexity Analysis
+OperationTimeSpaceReasonDelete at position 0O(1)O(1)Just move head — no traversalDelete at middle/endO(n)O(1)Traverse to position - 1
+
+Comparing all operations — the complete picture so far
+OperationTimeKey pointer stepsaddFirstO(1)newNode.next = head → head = newNodeaddLast (tail ptr)O(1)tail.next = newNode → tail = newNodeaddAtPositionO(n)newNode.next = cur.next → cur.next = newNodedeleteAtPosition(0)O(1)head = head.nextdeleteAtPosition(pos)O(n)cur.next = cur.next.next
+
+Common Interview Mistakes on Deletion
+Mistake 1 — Not checking current.next == null
+java// position = 5 but list only has 3 nodes
+// current reaches null before position — crash!
+if (current == null || current.next == null) { ... } // always check BOTH
+Mistake 2 — Forgetting to update tail
+Deleting the last node without updating tail corrupts every future addLast() call. Always check if (current.next == null) tail = current.
+Mistake 3 — Not handling the single-node list
+java// list: 10 → null, deleteAtPosition(0)
+head = head.next;  // head = null ✓
+// but tail still points to old node(10)! must set tail = null too
+
+Practice Problems
+Easy
+Trace deleteAtPosition(0) on 5 → 10 → 15 → null. What's the result?
+Trace deleteAtPosition(2) on 5 → 10 → 15 → null. What's the result?
+Medium
+What happens when you call deleteAtPosition(0) on a single-node list 10 → null? Trace through the code step by step. Does the tail get updated correctly?
+Write a method deleteByValue(int val) that deletes the first node containing a given value. What edge cases must you handle?
+Hard
+Can you delete a node at position pos in O(1) time if you're given a direct reference to that node (not head)? Think carefully — what's the trick?
+Also try the hard problem (question 5) — it's a famous Google interview question. Think about it and write your intuition, even if you're not sure. I want to see your reasoning, not just the answer. 💪

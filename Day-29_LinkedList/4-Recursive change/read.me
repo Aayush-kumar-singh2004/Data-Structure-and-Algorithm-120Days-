@@ -1,0 +1,109 @@
+1. WHY recursion for search?
+
+You already know iterative search works fine.
+
+So why recursion?
+
+👉 Because it helps you:
+
+Understand function calls
+Build thinking for trees/graphs later
+Handle problems elegantly
+
+But remember:
+👉 In interviews, iterative is preferred, recursion is asked to test concepts.
+
+2. Core Idea of Recursive Search
+
+Instead of looping:
+
+👉 Let the function call itself on the rest of the list
+
+Thinking Pattern (VERY IMPORTANT)
+
+For any node:
+
+If current node matches → return index
+Otherwise → ask next node
+
+👉 “Let recursion solve the smaller problem”
+
+3. Logic (Step-by-step)
+
+Function: search(Node head, int key)
+
+Base Case:
+If head == null → return -1 (not found)
+If current node matches:
+return 0
+Otherwise:
+Search in remaining list
+If found → add +1 to index
+Else return -1
+5. Dry Run (VERY IMPORTANT)
+
+List:
+
+10 → 20 → 30 → 40
+
+Search key = 30
+
+Call Stack:
+
+search(10)
+ → search(20)
+   → search(30) → FOUND → return 0
+
+Now returning back:
+
+20 → return 1
+10 → return 2
+
+Final Answer = 2 ✅
+
+6. Time & Space Complexity
+Time: O(n)
+👉 Same as iterative
+Space: O(n) ❌
+👉 Because of recursion stack
+7. Real-world Analogy
+
+Think of asking people in a line:
+
+First person asks next
+Next asks next
+Until someone finds answer
+
+Then answer comes back step by step
+
+8. Common Mistakes (VERY IMPORTANT)
+Forgetting base case → infinite recursion ❌
+Not adding +1 when returning ❌
+Returning wrong value when not found ❌
+9. Interview Insight 🔥
+
+If interviewer asks:
+
+👉 “Which is better: iterative or recursive?”
+
+Answer:
+
+Iterative → better (no extra space) ✅
+Recursive → elegant but uses stack ❌
+10. Practice Problems
+
+Easy:
+
+Return true/false using recursion
+
+Medium:
+2. Find last occurrence using recursion
+
+Hard:
+3. Count occurrences using recursion
+
+11. Now I test you (answer carefully)
+Why do we return indexInRest + 1?
+What happens if we don’t write base case?
+Why is space complexity O(n) here?
+Which is better in interviews and why?
